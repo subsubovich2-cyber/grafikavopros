@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Инженерная и машинная графика — Подготовка к зачету (НТ-261)</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f5f3;
+      --surface: #ffffff;
+      --surface-alt: #eeede9;
+      --ink: #18181b;
+      --ink-muted: #52525b;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --border: #d4d4d8;
+      --border-strong: #a1a1aa;
+      --pass-bg: #ecfdf5;
+      --pass-ink: #065f46;
+      --pass-border: #6ee7b7;
+      --fail-bg: #fef2f2;
+      --fail-ink: #991b1b;
+      --fail-border: #fca5a5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background-color: #18181b;
+      color: #fafafa;
+      border-bottom: 3px solid var(--accent);
+      padding: 20px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .topbar h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    .topbar-meta { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #a1a1aa; }
+
+    .container { max-width: 960px; margin: 28px auto 64px; padding: 0 16px; }
+
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent-dark);
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background-color: var(--accent-dark); }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background-color: var(--surface-alt); }
+    .btn-secondary.active { background-color: #18181b; color: #ffffff; border-color: #18181b; }
+
+    .topics-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+    @media (max-width: 740px) { .topics-panel { grid-template-columns: 1fr; } }
+
+    .topic-block {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+
+    .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-header h2 { margin: 0; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .topic-count { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-muted); }
+
+    .pairs-list { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .btn-pair {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 500;
+      background-color: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .btn-pair:hover { border-color: var(--accent); color: var(--accent); background-color: #eff6ff; }
+    .btn-pair.active { background-color: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .question-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #18181b;
+      border-radius: 4px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    .question-meta { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-muted); margin-bottom: 6px; text-transform: uppercase; }
+    .question-title { margin: 0 0 14px; font-size: 17px; font-weight: 600; color: var(--ink); }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: #fafafa;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    textarea:focus { outline: none; background-color: #ffffff; border-color: var(--accent); }
+
+    .card-footer { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-submit {
+      background-color: #18181b;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-submit:hover { background-color: #27272a; }
+
+    .btn-ref {
+      background-color: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-ref:hover { color: var(--ink); border-color: var(--border-strong); background-color: var(--bg); }
+
+    .reference-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background-color: var(--surface-alt);
+      border-left: 3px solid var(--border-strong);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 4px;
+      font-size: 14.5px;
+      white-space: pre-wrap;
+    }
+    .feedback-pass { background-color: var(--pass-bg); color: var(--pass-ink); border: 1px solid var(--pass-border); }
+    .feedback-fail { background-color: var(--fail-bg); color: var(--fail-ink); border: 1px solid var(--fail-border); }
+    .feedback-wait { background-color: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .handbook-section { margin-top: 12px; margin-bottom: 32px; }
+    .handbook-heading { font-size: 18px; font-weight: 700; padding-bottom: 8px; border-bottom: 2px solid #18181b; margin: 0 0 16px; }
+    .handbook-row { background-color: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 14px 18px; margin-bottom: 10px; }
+    .handbook-q { font-weight: 600; font-size: 15px; color: var(--ink); margin-bottom: 6px; }
+    .handbook-num { font-family: 'IBM Plex Mono', monospace; color: var(--accent); margin-right: 4px; }
+    .handbook-a { font-size: 14.5px; color: #27272a; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>Инженерная и машинная графика</h1>
+      <div class="topbar-meta">Группа НТ-261 / Подготовка к зачету</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <button type="button" class="btn-primary" id="btn-ticket">Сгенерировать билет</button>
+      <button type="button" class="btn-secondary" id="btn-all">Ответы на вопросы</button>
+    </div>
+
+    <div class="topics-panel">
+      <section class="topic-block">
+        <div class="topic-header">
+          <h2>Начертательная геометрия</h2>
+          <span class="topic-count">Вопросы 1–22</span>
+        </div>
+        <div class="pairs-list" id="pairs-topic1"></div>
+      </section>
+
+      <section class="topic-block">
+        <div class="topic-header">
+          <h2>Проекционное черчение</h2>
+          <span class="topic-count">Вопросы 1–18</span>
+        </div>
+        <div class="pairs-list" id="pairs-topic2"></div>
+      </section>
+    </div>
+
+    <div id="workspace"></div>
+  </main>
+
+  <script>
+    let db = { topic1: [], topic2: [] };
+    let currentItems = [];
+
+    document.getElementById('btn-ticket').addEventListener('click', loadTicket);
+    document.getElementById('btn-all').addEventListener('click', showAllAnswers);
+
+    fetch('/api/questions')
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(data) {
+        db = data;
+        buildPairButtons('topic1', 'pairs-topic1', 'Начертательная геометрия');
+        buildPairButtons('topic2', 'pairs-topic2', 'Проекционное черчение');
+      })
+      .catch(function(err) {
+        document.getElementById('workspace').innerHTML =
+          '<div class="feedback-box feedback-fail" style="display:block">Ошибка загрузки questions.json: ' + err.message + '</div>';
+      });
+
+    function clearActiveStates() {
+      document.querySelectorAll('.btn-pair').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('btn-all').classList.remove('active');
+    }
+
+    function buildPairButtons(topicKey, containerId, topicLabel) {
+      const container = document.getElementById(containerId);
+      const list = db[topicKey] || [];
+      container.innerHTML = '';
+
+      for (let i = 0; i < list.length; i += 2) {
+        const q1 = list[i];
+        const q2 = list[i + 1];
+        const label = q2 ? (q1.id + '-' + q2.id + ' вопрос') : (q1.id + ' вопрос');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-pair';
+        btn.textContent = label;
+        btn.addEventListener('click', function() {
+          clearActiveStates();
+          btn.classList.add('active');
+          const pair = q2 ? [q1, q2] : [q1];
+          renderQuestions(pair.map(function(q) {
+            return { id: q.id, question: q.question, reference: q.reference, topicName: topicLabel };
+          }));
+        });
+        container.appendChild(btn);
+      }
+    }
+
+    function loadTicket() {
+      clearActiveStates();
+      if (!db.topic1.length || !db.topic2.length) return;
+
+      const q1 = db.topic1[Math.floor(Math.random() * db.topic1.length)];
+      const q2 = db.topic2[Math.floor(Math.random() * db.topic2.length)];
+
+      renderQuestions([
+        { id: q1.id, question: q1.question, reference: q1.reference, topicName: 'Раздел 1. Начертательная геометрия' },
+        { id: q2.id, question: q2.question, reference: q2.reference, topicName: 'Раздел 2. Проекционное черчение' }
+      ]);
+    }
+
+    function renderQuestions(items) {
+      currentItems = items;
+      const workspace = document.getElementById('workspace');
+      workspace.innerHTML = '';
+
+      items.forEach(function(item, idx) {
+        const card = document.createElement('article');
+        card.className = 'question-card';
+        card.innerHTML =
+          '<div class="question-meta">' + item.topicName + ' / Вопрос №' + item.id + '</div>' +
+          '<h3 class="question-title">' + item.question + '</h3>' +
+          '<textarea id="ans-' + idx + '" placeholder="Введите ответ своими словами..."></textarea>' +
+          '<div class="card-footer">' +
+            '<button type="button" class="btn-submit" data-idx="' + idx + '">Проверить ответ</button>' +
+            '<button type="button" class="btn-ref" data-idx="' + idx + '">Эталонный ответ</button>' +
+          '</div>' +
+          '<div id="hint-' + idx + '" class="reference-box"><strong>Конспект:</strong> ' + item.reference + '</div>' +
+          '<div id="res-' + idx + '" class="feedback-box"></div>';
+
+        card.querySelector('.btn-submit').addEventListener('click', function() {
+          checkAnswer(idx);
+        });
+        card.querySelector('.btn-ref').addEventListener('click', function() {
+          const box = document.getElementById('hint-' + idx);
+          box.style.display = box.style.display === 'block' ? 'none' : 'block';
+        });
+
+        workspace.appendChild(card);
+      });
+    }
+
+    async function checkAnswer(idx) {
+      const item = currentItems[idx];
+      const userAnswer = document.getElementById('ans-' + idx).value;
+      const resBox = document.getElementById('res-' + idx);
+
+      resBox.style.display = 'block';
+      resBox.className = 'feedback-box feedback-wait';
+      resBox.textContent = 'Проверка ответа...';
+
+      try {
+        const response = await fetch('/api/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            question: item.question,
+            reference: item.reference,
+            userAnswer: userAnswer
+          })
+        });
+        const data = await response.json();
+        resBox.className = 'feedback-box ' + (data.passed ? 'feedback-pass' : 'feedback-fail');
+        resBox.textContent = data.feedback;
+      } catch (e) {
+        resBox.className = 'feedback-box feedback-fail';
+        resBox.textContent = 'Ошибка соединения с сервером.';
+      }
+    }
+
+    function showAllAnswers() {
+      clearActiveStates();
+      document.getElementById('btn-all').classList.add('active');
+      const workspace = document.getElementById('workspace');
+
+      let html = '<section class="handbook-section"><h2 class="handbook-heading">Начертательная геометрия (вопросы 1–22)</h2>';
+      db.topic1.forEach(function(item) {
+        html += '<div class="handbook-row"><div class="handbook-q"><span class="handbook-num">' + item.id + '.</span>' + item.question + '</div><div class="handbook-a">' + item.reference + '</div></div>';
+      });
+      html += '</section>';
+
+      html += '<section class="handbook-section"><h2 class="handbook-heading">Проекционное и машиностроительное черчение (вопросы 1–18)</h2>';
+      db.topic2.forEach(function(item) {
+        html += '<div class="handbook-row"><div class="handbook-q"><span class="handbook-num">' + item.id + '.</span>' + item.question + '</div><div class="handbook-a">' + item.reference + '</div></div>';
+      });
+      html += '</section>';
+
+      workspace.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
